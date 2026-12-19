@@ -2,6 +2,7 @@
 name = "pinpoint"
 version = "0.1.0"
 description = "Pinpoint — visual feedback for AI agents (desktop)"
+license = "MIT"
 edition = "2021"
 
 [lib]

@@ -227,3 +227,9 @@ src-tauri/      the Mac app: window, menu bar, ⌥S shortcut, capture, clipboard
 ```
 
 The same interface also runs in a browser. In the browser version, capture uses the browser's screen-sharing picker, and Copy Instructions copies text only.
+
+---
+
+## License
+
+[MIT](LICENSE). Free to use, change, and share.
