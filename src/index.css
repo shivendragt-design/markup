@@ -1,0 +1,357 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*
+ * Geist is NOT the UI font. It is kept only because annotation text and
+ * number badges (AnnotationCanvas.tsx, renderAnnotatedImage.ts) render with
+ * "Geist Variable" — removing it would change annotation output.
+ */
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+/* Light mode exists only in the Mac app (toggle in the left tool rail). */
+@custom-variant light (&:is(.light *));
+
+/* ==========================================================================
+   Pinpoint design system — "Evolved Dark", monochromatic warm charcoal.
+   All UI colour, type, radius, elevation and motion values live here.
+   ========================================================================== */
+
+@theme inline {
+    /* Typography — Allo (locally installed, family "Allo", weights 100–900).
+       UI uses 400 / 500 / 600 only. */
+    --font-sans: "Allo", "Allo Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-heading: var(--font-sans);
+    /* Numeric/meta text uses Allo with tabular figures instead of a mono face */
+    --font-mono: "Allo", "Allo Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono--font-feature-settings: "tnum";
+    --font-annotation: "Geist Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --text-2xs: 0.6875rem;          /* 11px — meta, counters */
+    --text-2xs--line-height: 1rem;
+    --text-xs: 0.75rem;             /* 12px — secondary labels */
+    --text-xs--line-height: 1.125rem;
+    --text-sm: 0.8125rem;           /* 13px — default UI text */
+    --text-sm--line-height: 1.25rem;
+    --text-base: 0.875rem;          /* 14px — titles in panels/dialogs */
+    --text-base--line-height: 1.375rem;
+
+    /* Motion — strong curves (Emil Kowalski). Never ease-in on UI. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --duration-fast: 120ms;    /* press feedback */
+    --duration-base: 150ms;    /* hover, colour, small popovers */
+    --duration-overlay: 200ms; /* dialogs */
+
+    /* Elevation — soft, low-contrast, with a faint top highlight */
+    --shadow-surface: var(--elev-surface);
+    --shadow-raised: var(--elev-raised);
+    --shadow-float: var(--elev-float);
+    --shadow-overlay: var(--elev-overlay);
+    --shadow-stage: var(--elev-stage);
+
+    /* Colour tokens (mapped to Tailwind utilities) */
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-raised: var(--surface-raised);
+    --color-hover: var(--hover);
+    --color-selected: var(--selected);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-border-strong: var(--border-strong);
+    --color-divider: var(--divider);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    /* Radius scale — moderately rounded: 6 / 8 / 10 / 14 */
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --subtle-foreground: oklch(0.65 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --success: oklch(0.6 0.12 155);
+    --border: oklch(0.922 0 0);
+    --border-strong: oklch(0.86 0 0);
+    --divider: oklch(0.93 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --canvas: oklch(0.955 0 0);
+    --surface: oklch(0.985 0 0);
+    --surface-raised: oklch(1 0 0);
+    --hover: oklch(0 0 0 / 0.04);
+    --selected: oklch(0 0 0 / 0.07);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Elevation values, per theme (dark values are the default) */
+:root {
+    --canvas-dot: oklch(1 0 0 / 0.13);
+    --elev-surface: inset 0 1px 0 0 oklch(1 0 0 / 0.035), 0 1px 2px 0 oklch(0 0 0 / 0.25);
+    --elev-raised: inset 0 1px 0 0 oklch(1 0 0 / 0.05), 0 1px 2px 0 oklch(0 0 0 / 0.3), 0 2px 6px -2px oklch(0 0 0 / 0.25);
+    --elev-float: inset 0 1px 0 0 oklch(1 0 0 / 0.05), 0 0 0 1px oklch(1 0 0 / 0.06), 0 4px 12px -2px oklch(0 0 0 / 0.4), 0 12px 32px -8px oklch(0 0 0 / 0.45);
+    --elev-overlay: inset 0 1px 0 0 oklch(1 0 0 / 0.06), 0 0 0 1px oklch(1 0 0 / 0.07), 0 16px 48px -12px oklch(0 0 0 / 0.6);
+    --elev-stage: 0 0 0 1px oklch(1 0 0 / 0.05), 0 2px 4px oklch(0 0 0 / 0.2), 0 18px 48px -12px oklch(0 0 0 / 0.55);
+}
+
+/* Evolved Dark — warm charcoal (hue ≈ 60, near-zero chroma) */
+.dark {
+    /* Surfaces, darkest → lightest */
+    --canvas: oklch(0.135 0.003 60);          /* quiet canvas environment */
+    --background: oklch(0.162 0.0035 60);     /* app chrome: header, rails, sidebar */
+    --surface: oklch(0.186 0.004 60);         /* secondary surfaces, inset wells */
+    --card: oklch(0.208 0.004 60);            /* cards inside panels */
+    --surface-raised: oklch(0.228 0.0045 60); /* floating controls */
+    --popover: oklch(0.232 0.0045 60);        /* popovers, dialogs, menus */
+    --secondary: oklch(0.258 0.0045 60);
+    --muted: oklch(0.248 0.0045 60);
+    --accent: oklch(0.258 0.0045 60);
+
+    /* State overlays — work on any surface */
+    --hover: oklch(1 0 0 / 0.055);
+    --selected: oklch(1 0 0 / 0.095);
+
+    /* Text */
+    --foreground: oklch(0.955 0.003 80);       /* soft off-white */
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --muted-foreground: oklch(0.73 0.005 70);  /* secondary text */
+    --subtle-foreground: oklch(0.58 0.005 70); /* tertiary / meta */
+
+    /* Neutral highlight (primary actions, active tool) */
+    --primary: oklch(0.94 0.003 80);
+    --primary-foreground: oklch(0.17 0.004 60);
+
+    /* Hairlines */
+    --border: oklch(1 0 0 / 0.07);
+    --divider: oklch(1 0 0 / 0.05);
+    --border-strong: oklch(1 0 0 / 0.12);
+    --input: oklch(1 0 0 / 0.08);
+    --ring: oklch(0.78 0.004 70);
+
+    /* Semantic — restrained */
+    --destructive: oklch(0.68 0.15 25);
+    --success: oklch(0.72 0.1 155);
+
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+
+/* Evolved Light — toned-down warm off-white, same layering as Evolved Dark.
+   Mac app only. Elevated things get whiter; wells and canvas get deeper. */
+.light {
+    --canvas-dot: oklch(0.2 0.01 60 / 0.18);
+    --canvas: oklch(0.93 0.004 80);
+    --background: oklch(0.962 0.003 80);
+    --surface: oklch(0.945 0.0035 80);
+    --card: oklch(0.977 0.0025 80);
+    --surface-raised: oklch(0.982 0.0025 80);
+    --popover: oklch(0.984 0.0025 80);
+    --secondary: oklch(0.925 0.004 80);
+    --muted: oklch(0.93 0.004 80);
+    --accent: oklch(0.925 0.004 80);
+
+    --hover: oklch(0.2 0.01 60 / 0.045);
+    --selected: oklch(0.2 0.01 60 / 0.075);
+
+    --foreground: oklch(0.22 0.005 60);
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --muted-foreground: oklch(0.45 0.006 60);
+    --subtle-foreground: oklch(0.58 0.006 60);
+
+    --primary: oklch(0.24 0.005 60);
+    --primary-foreground: oklch(0.97 0.003 80);
+
+    --border: oklch(0.2 0.01 60 / 0.09);
+    --divider: oklch(0.2 0.01 60 / 0.07);
+    --border-strong: oklch(0.2 0.01 60 / 0.15);
+    --input: oklch(0.2 0.01 60 / 0.11);
+    --ring: oklch(0.45 0.006 60);
+
+    --destructive: oklch(0.56 0.17 25);
+    --success: oklch(0.52 0.11 155);
+
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+
+    --elev-surface: inset 0 1px 0 0 oklch(1 0 0 / 0.6), 0 1px 2px 0 oklch(0.3 0.01 60 / 0.08);
+    --elev-raised: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 0 0 1px oklch(0.2 0.01 60 / 0.06), 0 1px 2px 0 oklch(0.3 0.01 60 / 0.08), 0 2px 6px -2px oklch(0.3 0.01 60 / 0.08);
+    --elev-float: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 0 0 1px oklch(0.2 0.01 60 / 0.07), 0 4px 12px -2px oklch(0.3 0.01 60 / 0.1), 0 12px 32px -8px oklch(0.3 0.01 60 / 0.14);
+    --elev-overlay: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 0 0 1px oklch(0.2 0.01 60 / 0.08), 0 16px 48px -12px oklch(0.3 0.01 60 / 0.22);
+    --elev-stage: 0 0 0 1px oklch(0.2 0.01 60 / 0.07), 0 2px 4px oklch(0.3 0.01 60 / 0.06), 0 18px 48px -12px oklch(0.3 0.01 60 / 0.18);
+}
+
+/* Shared interactive transition: colour changes use `ease`, press feedback
+   uses the strong ease-out. Named properties only — never `transition: all`. */
+@utility transition-control {
+    transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+    transition-duration: var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-fast);
+    transition-timing-function: ease, ease, ease, ease, ease, var(--ease-out);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: oklch(1 0 0 / 0.16);
+  }
+  .light ::selection {
+    background: oklch(0.2 0.01 60 / 0.14);
+  }
+  /* Quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 0.1) transparent;
+  }
+  .light * {
+    scrollbar-color: oklch(0.2 0.01 60 / 0.16) transparent;
+  }
+}
+
+/* Reduced motion: keep fades, drop movement and scaling */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+  }
+  [data-slot="button"], [data-press] {
+    scale: none !important;
+  }
+}
+
+/* DialKit controls inside app popovers — mapped onto Pinpoint tokens */
+.pinpoint-dial.dialkit-root {
+  --dial-surface: oklch(1 0 0 / 0.055);
+  --dial-surface-hover: oklch(1 0 0 / 0.075);
+  --dial-surface-active: oklch(1 0 0 / 0.1);
+  --dial-surface-subtle: oklch(1 0 0 / 0.04);
+  --dial-text-root: var(--foreground);
+  --dial-text-section: var(--muted-foreground);
+  --dial-text-label: var(--muted-foreground);
+  --dial-text-focus: var(--foreground);
+  --dial-text-primary: var(--foreground);
+  --dial-text-secondary: var(--muted-foreground);
+  --dial-text-tertiary: var(--subtle-foreground);
+  --dial-icon: var(--muted-foreground);
+  --dial-border: var(--border);
+  --dial-border-hover: var(--border-strong);
+  --dial-focus-ring: oklch(1 0 0 / 0.4);
+  --dial-dropdown-bg: var(--popover);
+  --dial-radius: var(--radius-md);
+  --dial-row-height: 34px;
+  font-family: var(--font-sans);
+}
+.light .pinpoint-dial.dialkit-root {
+  --dial-surface: oklch(0.2 0.01 60 / 0.05);
+  --dial-surface-hover: oklch(0.2 0.01 60 / 0.07);
+  --dial-surface-active: oklch(0.2 0.01 60 / 0.1);
+  --dial-surface-subtle: oklch(0.2 0.01 60 / 0.035);
+  --dial-focus-ring: oklch(0.2 0.01 60 / 0.3);
+}
