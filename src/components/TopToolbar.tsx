@@ -17,6 +17,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import appIcon from "@/assets/app-icon.png"
 import { isDesktopApp } from "@/lib/desktop"
 import { cn } from "@/lib/utils"
 import type { ScreenshotAsset } from "@/types/annotation"
@@ -61,25 +62,12 @@ export function TopToolbar({
       {/* Left: Brand + asset status */}
       <div className="flex min-w-0 items-center gap-3">
         <div className={cn("flex items-center gap-2", isDesktopApp && "hidden")}>
-          <div className="flex size-6.5 items-center justify-center rounded-md bg-[linear-gradient(180deg,var(--primary),color-mix(in_oklch,var(--primary),black_12%))] text-primary-foreground shadow-raised">
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              className="size-3.5"
-              aria-hidden="true"
-            >
-              <rect
-                x="3.25"
-                y="3.25"
-                width="13.5"
-                height="13.5"
-                rx="3"
-                stroke="currentColor"
-                strokeWidth="1.75"
-              />
-              <circle cx="10" cy="10" r="2.75" fill="currentColor" />
-            </svg>
-          </div>
+          <img
+            src={appIcon}
+            alt=""
+            className="size-6.5 rounded-md shadow-raised"
+            draggable={false}
+          />
           <span className="text-sm font-semibold tracking-[-0.01em] text-foreground">
             Pinpoint
           </span>
